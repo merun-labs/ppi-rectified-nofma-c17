@@ -1,0 +1,27 @@
+{
+  "title": "ppi-rectified-nofma-c17: FMA-Free Prediction-Powered Inference (PPI++) and Zero-FP Q16.16 Conservative Confidence Intervals with Z3 Proofs (ZND-28)",
+  "description": "Reproducible ISO C17 + Python/Z3 artifact accompanying ZND-28 ('FMA-Free Prediction-Powered Inference (PPI++) in ISO C17 with Z3-Verified Conservative Fixed-Point Bounds'). Combines an FMA-free two-pass centered FP64 PPI++ estimator (with fail-closed isfinite and Var(f)=0 guards eliminating 51.6% NaN catastrophic cancellation at +1e8 offset) with a Zero-FP Q16.16/int64 conservative rectifier proved by Z3 5.5.0 (1 SAT + 4 UNSAT in 431.7 ms) to satisfy pointwise CI inclusion. Audited via ISA Gate v1.2 on MSVC 19.50 and GCC 15.2.0 (0 FP/FMA/CHK/EVEX across the TU, 0 DIV in all O(N) loops), verified across 25,000 Monte Carlo trials (0/25,000 inclusion violations, 7.84x effective label gain at R^2=0.96) with bit-identical cross-OS hashes, achieving 0.980x parity on AMD Zen 2 and 1.156x speedup (1,443.9 M elems/s, rIQR=0.20%) on Intel Arrow Lake.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Morbeck, R.",
+      "affiliation": "Merun Labs, Brasília, DF, Brazil",
+      "orcid": "0009-0009-8291-4263"
+    }
+  ],
+  "keywords": [
+    "prediction-powered inference",
+    "PPI++",
+    "rectified estimators",
+    "numerical stability",
+    "FMA contraction",
+    "fixed-point Q16.16",
+    "Z3 SMT",
+    "ISO C17",
+    "confidence intervals"
+  ],
+  "language": "eng",
+  "version": "1.0.0"
+}

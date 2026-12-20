@@ -1,0 +1,9 @@
+=== ISA GATE v1.2 AUDIT: ppi_q16_tu_gcc.asm ===
+Function                       |  Ins | Bytes | FP | FMA | DIV | CHK | ABI | EVEX | Gate
+ppi_isqrt64_ceil_api           |   36 |   123 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+ppi_q16_sum_i64_api            |   25 |    80 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+ppi_q16_moments_lab_api        |   77 |   233 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+ppi_q16_ss_hi_api              |   36 |   138 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+ppi_q16_resid_ss_hi_api        |   55 |   179 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+ppi_q16_estimate_api           |  315 |  1216 |  0 |   0 |   8 |   0 |   0 |    0 | BLOCK
+ISA_GATE_SUMMARY file=ppi_q16_tu_gcc.asm funcs=6 pass=5 block=1 elapsed_ms=9.20

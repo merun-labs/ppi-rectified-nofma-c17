@@ -1,0 +1,31 @@
+ZND-28 PPI++ NO-FMA & ZERO-FP Q16 BENCH v1.0 | pinned_core=2
+UNIT_TESTS: PASS | isqrt=OK | range_guard=-3 | deg_lam=0 | incl_2000_viol=0 | max_hw_pad=1.010651e-04
+PURE_INT_PARITY_2000: PURE_PPI_FNV64=0xb1eddaad816e4c50
+
+=== LAYER 2: MONTE CARLO COVERAGE & EFFICIENCY (trials=5000, n=200, N=2000, theta*=2.0, nominal=95.0%) ===
+Regime           | Impute Cov   | Gold Cov (W)     | PPI-FP64 Cov (W/Wg, ESSx) | PPI-Q16 Cov (W/Wg, ESSx)  | InclViol | Q16_FNV64
+-----------------+--------------+------------------+---------------------------+---------------------------+----------+------------------
+R2=0.00 (noise)  | 95.26% (4763) | 94.94% (0.2770)   | 94.80% (0.999x,  1.00x)    | 94.82% (0.999x,  1.00x)    |        0 | 0xb6481de63044c730
+  [raw_counts R2=0.00 (noise) ] cov: imp=4763 gold=4747 f64=4740 q16=4741 | mean_lam_q16=0.0260
+R2=0.50 (b=+0.3) |  0.00% (   0) | 94.74% (0.2767)   | 95.06% (0.738x,  1.84x)    | 95.08% (0.738x,  1.84x)    |        0 | 0x0fd17266486bd8f1
+  [raw_counts R2=0.50 (b=+0.3)] cov: imp=0 gold=4737 f64=4753 q16=4754 | mean_lam_q16=0.6429
+R2=0.85 (b=+0.5) |  0.00% (   0) | 95.28% (0.2766)   | 94.56% (0.477x,  4.40x)    | 94.58% (0.477x,  4.39x)    |        0 | 0x8ebc583959917a9f
+  [raw_counts R2=0.85 (b=+0.5)] cov: imp=0 gold=4764 f64=4728 q16=4729 | mean_lam_q16=0.8377
+R2=0.96 (b=+0.5) |  0.00% (   0) | 94.72% (0.2769)   | 94.94% (0.357x,  7.86x)    | 94.96% (0.357x,  7.84x)    |        0 | 0xfa783d31bd24423b
+  [raw_counts R2=0.96 (b=+0.5)] cov: imp=0 gold=4736 f64=4747 q16=4748 | mean_lam_q16=0.8906
+Const f (Var=0)  |  0.00% (   0) | 94.34% (0.2771)   | 94.34% (1.000x,  1.00x)    | 94.34% (1.000x,  1.00x)    |        0 | 0xd1b7479e92ae4ce6
+  [raw_counts Const f (Var=0) ] cov: imp=0 gold=4717 f64=4717 q16=4717 | mean_lam_q16=0.0000
+
+=== LAYER 3: NUMERICAL PATHOLOGY & FAIL-CLOSED STRESS SUITE ===
+  OFFSET_1E8 (1000 trials): naive_onepass NaN=516 cov=462/1000 (46.2%) | fp64_safe NaN=0 cov=949/1000 (94.9%)
+  POISON_NAN             : naive_status=0 isfinite=0 | safe_status=-2 (expected -2)
+  POISON_INF             : naive_status=0 isfinite=0 | safe_status=-2 (expected -2)
+  DEGENERATE_VAR0        : naive_isfinite=0 (lam=-nan) | safe_status=0 lam=0.0000 isfinite=1
+
+=== LAYER 4: ABBA PERFORMANCE BENCHMARK (n=512, N=65536, r=15, inner=16, Core 2) ===
+  PARITY_BATCH : theta_FP64=1.998333 theta_Q16=1.998322 (diff=1.18e-05) | hw_FP64=0.021973 hw_Q16=0.022049 | lam_FP64=0.92728 lam_Q16=0.92728
+  FP64_SAFE    : median=53.28 us (0.800 ns/elem | 1249.2 M elems/s)
+  Q16_ZERO_FP  : median=46.10 us (0.693 ns/elem | 1443.9 M elems/s)
+  ABBA_RATIO   : 1.156x [1.154, 1.157] | rIQR=0.20% [PASS] | Wilcoxon_p=6.10e-05 | Cliff_d=+0.96
+
+SINK=0x000000000001f85c

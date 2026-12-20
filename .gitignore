@@ -1,0 +1,10 @@
+*.exe
+*.obj
+*.o
+*.out
+*.aux
+*.log
+ppi_bench
+ppi_q16_tu_msvc.asm
+ppi_q16_tu_gcc.asm
+__pycache__/
