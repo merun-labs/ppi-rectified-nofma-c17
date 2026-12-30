@@ -247,8 +247,10 @@ ppi_q16_result_t ppi_q16_estimate_api(
 
     uint64_t v_tot_q32 = v_r_q32 + v_u_lam2_q32;
     uint64_t se_q16 = ppi_isqrt64_ceil_api(v_tot_q32);
-    /* Conservative half-width: ceil(z_0.975 * se_q16) + 2 LSB point-estimate rounding cushion */
-    uint64_t hw_u64 = ((se_q16 * PPI_Z975_CEIL_Q16 + 65535ULL) >> PPI_Q16_SHIFT) + 2ULL;
+    /* Conservative half-width (v1.1): ceil(z_0.975 * se_q16) + 4 LSB cushion
+     * strictly dominates worst-case point-estimate truncation error (< 1 + 2*1 + 0.5 = 3.5 LSB,
+     * Z3 PROOF_1C UNSAT; v1.0 used +2 LSB which was refuted on opposite-sign means by PROOF_1B). */
+    uint64_t hw_u64 = ((se_q16 * PPI_Z975_CEIL_Q16 + 65535ULL) >> PPI_Q16_SHIFT) + 4ULL;
 
     int64_t delta_f = (int64_t)mean_fu - (int64_t)mean_fl;
     int64_t theta64 = (int64_t)mean_y + mul_q16_round_i64(delta_f, lam_q16);

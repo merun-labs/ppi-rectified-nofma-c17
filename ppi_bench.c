@@ -290,6 +290,41 @@ static int run_unit_tests(void) {
         pure_fnv *= 1099511628211ULL;
     }
 
+    /* (e) v1.1 Adversarial Opposite-Sign Truncation Regression Test (n=N=1000, lam=1.0):
+     *     Constructs |theta_Q16 - theta_exact(1.0)| = 2.994 LSB > 2.0 LSB (which violated
+     *     v1.0's +2 LSB cushion) and certifies 0 inclusion violations under v1.1's +4 LSB cushion. */
+    {
+        enum { N_ADV = 1000 };
+        static int32_t ya[N_ADV], fa[N_ADV], ua[N_ADV];
+        static double  yd_a[N_ADV], fd_a[N_ADV], ud_a[N_ADV];
+        ya[0] = 32;  ya[1] = -32;
+        fa[0] = 16;  fa[1] = -16;
+        for (int i = 2; i < N_ADV; ++i) { ya[i] = 1; fa[i] = -1; }
+        for (int j = 0; j < N_ADV - 2; ++j) { ua[j] = 1; }
+        ua[N_ADV - 2] = 0; ua[N_ADV - 1] = 0;
+        for (int i = 0; i < N_ADV; ++i) {
+            yd_a[i] = (double)ya[i] / 65536.0;
+            fd_a[i] = (double)fa[i] / 65536.0;
+            ud_a[i] = (double)ua[i] / 65536.0;
+        }
+        ppi_q16_result_t ra = ppi_q16_estimate_api(ya, fa, N_ADV, ua, N_ADV);
+        double lam_a = (double)ra.lambda_q16 / 65536.0;
+        double th_a = 0.0, hw_a = 0.0;
+        exact_fp64_at_lambda(yd_a, fd_a, N_ADV, ud_a, N_ADV, lam_a, &th_a, &hw_a);
+        double lo_a = (double)ra.lo_q16 / 65536.0;
+        double hi_a = (double)ra.hi_q16 / 65536.0;
+        double err_lsb = fabs((double)ra.theta_q16 - th_a * 65536.0);
+        int adv_viol = (ra.status != PPI_OK || ra.lambda_q16 != 65536u ||
+                        lo_a > (th_a - hw_a) + 1e-12 || hi_a < (th_a + hw_a) - 1e-12) ? 1 : 0;
+        if (adv_viol) {
+            ok = 0;
+            fprintf(stderr, "FAIL: adversarial opposite-sign test viol=%d lam=%u err_lsb=%.3f\n",
+                    adv_viol, ra.lambda_q16, err_lsb);
+        }
+        printf("ADVERSARIAL_TRUNC_TEST: %s | lam_q16=%u | |theta_err|=%.4f LSB | v1.1_incl_viol=%d\n",
+               adv_viol == 0 ? "PASS" : "FAIL", ra.lambda_q16, err_lsb, adv_viol);
+    }
+
     if (inclusion_violations != 0) ok = 0;
     printf("UNIT_TESTS: %s | isqrt=OK | range_guard=%d | deg_lam=%u | incl_2000_viol=%d | max_hw_pad=%.6e\n",
            ok ? "PASS" : "FAIL", r_bad.status, r_deg.lambda_q16, inclusion_violations, max_pad);

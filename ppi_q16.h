@@ -10,7 +10,7 @@
  *     |x_i| > 4096.0 (2^28), or centered |x_i - mean| > 1024.0 (2^26).
  *   - Conservative CI inclusion: using Steiner-centered ceiling magnitudes,
  *     exact overflow-free ceiling scaling, exact ceiling isqrt64, and ceiling
- *     z_0.975 (128449/65536) + 2 LSB point-rounding margin guarantees:
+ *     z_0.975 (128449/65536) + 4 LSB point-rounding margin guarantees:
  *       [theta_exact - hw_exact, theta_exact + hw_exact] subset [lo_q16, hi_q16].
  */
 #ifndef PPI_Q16_H
